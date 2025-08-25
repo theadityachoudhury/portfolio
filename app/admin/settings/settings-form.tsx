@@ -52,7 +52,7 @@ export default function SettingsForm({ settings }: { settings?: Settings }) {
       {/* Header */}
       <div className="space-y-2">
         <h1 className="text-3xl font-bold gradient-text-primary">Portfolio Settings</h1>
-        <p className="text-[var(--color-text-dim)]">
+        <p className="text-gray-600 dark:text-gray-400">
           Configure global settings for your portfolio
         </p>
       </div>
@@ -69,7 +69,7 @@ export default function SettingsForm({ settings }: { settings?: Settings }) {
           {/* Appearance Settings */}
           <div className="space-y-6">
             <h2 className="text-xl font-semibold flex items-center gap-2">
-              <Palette className="w-5 h-5 text-[var(--color-accent)]" />
+              <Palette className="w-5 h-5 text-blue-600 dark:text-blue-400" />
               Appearance
             </h2>
             
@@ -80,8 +80,8 @@ export default function SettingsForm({ settings }: { settings?: Settings }) {
                   onClick={() => update('themeDefault', 'light')}
                   className={`p-4 rounded-lg border-2 transition-all ${
                     form.themeDefault === 'light'
-                      ? 'border-[var(--color-accent)] bg-[var(--color-accent)]/10'
-                      : 'border-[var(--color-border)] hover:border-[var(--color-accent)]/50'
+                      ? 'border-blue-600 dark:border-blue-400 bg-blue-500/10 dark:bg-blue-500/20'
+                      : 'border-gray-300 dark:border-gray-600 hover:border-blue-500/50 dark:hover:border-blue-400/50'
                   }`}
                 >
                   <div className="flex flex-col items-center gap-2">
@@ -95,8 +95,8 @@ export default function SettingsForm({ settings }: { settings?: Settings }) {
                   onClick={() => update('themeDefault', 'dark')}
                   className={`p-4 rounded-lg border-2 transition-all ${
                     form.themeDefault === 'dark'
-                      ? 'border-[var(--color-accent)] bg-[var(--color-accent)]/10'
-                      : 'border-[var(--color-border)] hover:border-[var(--color-accent)]/50'
+                      ? 'border-blue-600 dark:border-blue-400 bg-blue-500/10 dark:bg-blue-500/20'
+                      : 'border-gray-300 dark:border-gray-600 hover:border-blue-500/50 dark:hover:border-blue-400/50'
                   }`}
                 >
                   <div className="flex flex-col items-center gap-2">
@@ -110,12 +110,12 @@ export default function SettingsForm({ settings }: { settings?: Settings }) {
                   onClick={() => update('themeDefault', 'system')}
                   className={`p-4 rounded-lg border-2 transition-all ${
                     form.themeDefault === 'system'
-                      ? 'border-[var(--color-accent)] bg-[var(--color-accent)]/10'
-                      : 'border-[var(--color-border)] hover:border-[var(--color-accent)]/50'
+                      ? 'border-blue-600 dark:border-blue-400 bg-blue-500/10 dark:bg-blue-500/20'
+                      : 'border-gray-300 dark:border-gray-600 hover:border-blue-500/50 dark:hover:border-blue-400/50'
                   }`}
                 >
                   <div className="flex flex-col items-center gap-2">
-                    <Monitor className="w-8 h-8 text-[var(--color-text-dim)]" />
+                    <Monitor className="w-8 h-8 text-gray-500 dark:text-gray-400" />
                     <span className="text-sm font-medium">System</span>
                   </div>
                 </button>
@@ -126,17 +126,17 @@ export default function SettingsForm({ settings }: { settings?: Settings }) {
           {/* Display Settings */}
           <div className="space-y-6">
             <h2 className="text-xl font-semibold flex items-center gap-2">
-              <Eye className="w-5 h-5 text-[var(--color-accent)]" />
+              <Eye className="w-5 h-5 text-blue-600 dark:text-blue-400" />
               Display Options
             </h2>
             
-            <div className="p-4 rounded-lg bg-[var(--color-bg-alt)]/30 border border-[var(--color-border)]/30">
+            <div className="p-4 rounded-lg bg-gray-50 dark:bg-gray-700/50 border border-gray-200 dark:border-gray-600/50">
               <Checkbox
                 label="Show unpublished items"
                 checked={form.showUnpublished}
                 onChange={e => update('showUnpublished', e.target.checked)}
               />
-              <p className="text-xs text-[var(--color-text-dim)] mt-2 ml-6">
+              <p className="text-xs text-gray-600 dark:text-gray-400 mt-2 ml-6">
                 Display projects, experiences, and other items that are marked as unpublished. 
                 This is useful for previewing content before making it public.
               </p>
@@ -144,7 +144,7 @@ export default function SettingsForm({ settings }: { settings?: Settings }) {
           </div>
 
           {/* Submit */}
-          <div className="flex gap-4 pt-6 border-t border-[var(--color-border)]/30">
+          <div className="flex gap-4 pt-6 border-t border-gray-200 dark:border-gray-700/50">
             <Button
               type="submit"
               disabled={saving}

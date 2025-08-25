@@ -2,53 +2,417 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Modern Resume Theme Variables */
 :root {
-  --color-bg: #0a0a0f;
-  --color-bg-alt: #0f0f14;
-  --color-surface: #16161c;
-  --color-border: #1f1f27;
-  --color-text: #ffffff;
-  --color-text-dim: #a3a3a3;
-  --color-accent: #6366f1;
-  --color-accent-hover: #8b5cf6;
-  --color-success: #10b981;
-  --color-warning: #f59e0b;
-  --color-error: #ef4444;
-  --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  --gradient-secondary: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-  --gradient-accent: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
-  --gradient-bg: radial-gradient(ellipse at top left, rgba(102, 102, 241, 0.15) 0%, transparent 50%), 
-                 radial-gradient(ellipse at bottom right, rgba(139, 92, 246, 0.1) 0%, transparent 50%),
-                 radial-gradient(ellipse at center, rgba(16, 185, 129, 0.05) 0%, transparent 70%);
-  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-  --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
-  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
-  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
-  --blur-sm: 4px;
-  --blur: 8px;
-  --blur-lg: 16px;
+  --resume-bg: #ffffff;
+  --resume-text: #0f172a;
+  --resume-text-secondary: #475569;
+  --resume-accent: #6366f1;
+  --resume-accent-light: #a5b4fc;
+  --resume-border: #e2e8f0;
+  --resume-section-bg: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  --resume-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --resume-shadow-hover: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  --resume-glow: 0 0 0 1px rgba(99, 102, 241, 0.05), 0 0 0 3px rgba(99, 102, 241, 0.1);
 }
 
-:root[data-theme='light'] {
-  --color-bg: #fafafa;
-  --color-bg-alt: #f5f5f5;
-  --color-surface: #ffffff;
-  --color-border: #e5e5e5;
-  --color-text: #0a0a0f;
-  --color-text-dim: #6b7280;
-  --color-accent: #4f46e5;
-  --color-accent-hover: #7c3aed;
-  --gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  --gradient-secondary: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
-  --gradient-accent: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
-  --gradient-bg: radial-gradient(ellipse at top left, rgba(79, 70, 229, 0.08) 0%, transparent 50%), 
-                 radial-gradient(ellipse at bottom right, rgba(124, 58, 237, 0.06) 0%, transparent 50%),
-                 radial-gradient(ellipse at center, rgba(16, 185, 129, 0.03) 0%, transparent 70%);
-  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.1);
-  --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
-  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
-  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+html, body {
+  font-family: 'Inter', 'system-ui', sans-serif;
+  line-height: 1.6;
+  margin: 0;
+  padding: 0;
 }
+
+/* Resume-specific styles */
+.resume-section {
+  margin-bottom: 2.5rem;
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+.resume-section:nth-child(1) { animation-delay: 0.1s; }
+.resume-section:nth-child(2) { animation-delay: 0.2s; }
+.resume-section:nth-child(3) { animation-delay: 0.3s; }
+.resume-section:nth-child(4) { animation-delay: 0.4s; }
+.resume-section:nth-child(5) { animation-delay: 0.5s; }
+.resume-section:nth-child(6) { animation-delay: 0.6s; }
+.resume-section:nth-child(7) { animation-delay: 0.7s; }
+
+.resume-header {
+  border-bottom: none;
+  padding-bottom: 1rem;
+  margin-bottom: 2rem;
+  position: relative;
+}
+
+.resume-header::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 60px;
+  height: 4px;
+  background: linear-gradient(90deg, #6366f1, #8b5cf6);
+  border-radius: 2px;
+}
+
+.resume-title {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: #111827;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin: 0;
+}
+
+.dark .resume-title {
+  color: #f9fafb;
+}
+
+.resume-subsection {
+  margin-bottom: 2rem;
+  padding: 2rem;
+  background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+  border-radius: 16px;
+  border: 1px solid #e2e8f0;
+  backdrop-filter: blur(16px);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.dark .resume-subsection {
+  background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+  border-color: #475569;
+  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -2px rgba(0, 0, 0, 0.2);
+}
+
+.resume-subsection::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(99, 102, 241, 0.5), transparent);
+}
+
+.resume-subsection:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  border-color: #a5b4fc;
+}
+
+.dark .resume-subsection:hover {
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4);
+  border-color: #a78bfa;
+}
+
+.resume-item-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--resume-text);
+  margin-bottom: 0.25rem;
+}
+
+.resume-item-subtitle {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--resume-accent);
+  margin-bottom: 0.25rem;
+}
+
+.resume-item-meta {
+  font-size: 0.85rem;
+  color: var(--resume-text-secondary);
+  margin-bottom: 0.75rem;
+  font-style: italic;
+}
+
+.resume-item-description {
+  color: var(--resume-text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.resume-item-description ul {
+  margin: 0.5rem 0;
+  padding-left: 1.25rem;
+}
+
+/* Contact and Links Styling */
+.resume-contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.resume-contact-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(248, 250, 252, 0.9) 100%);
+  border: 1px solid rgba(226, 232, 240, 0.5);
+  border-radius: 12px;
+  font-size: 1rem;
+  color: var(--resume-text);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.resume-contact-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  transition: left 0.5s;
+}
+
+.resume-contact-item:hover::before {
+  left: 100%;
+}
+
+.resume-contact-item:hover {
+  background: linear-gradient(135deg, var(--resume-accent) 0%, #8b5cf6 100%);
+  color: white;
+  transform: translateY(-2px) scale(1.02);
+  box-shadow: 0 8px 25px rgba(99, 102, 241, 0.4);
+  border-color: transparent;
+}
+
+.resume-contact-item a {
+  color: inherit;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.resume-contact-item:hover a {
+  color: white;
+}
+
+.resume-contact-item-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(248, 250, 252, 0.9) 100%);
+  border: 1px solid rgba(226, 232, 240, 0.5);
+  border-radius: 8px;
+  font-size: 0.9rem;
+  color: #374151;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  white-space: nowrap;
+}
+
+.resume-contact-item-inline:hover {
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  color: white;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+}
+
+.resume-contact-item-inline a {
+  color: inherit;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.resume-skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 1rem;
+}
+
+.resume-skill-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1.25rem;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(248, 250, 252, 0.9) 100%);
+  border: 1px solid rgba(226, 232, 240, 0.5);
+  border-radius: 12px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #374151;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.dark .resume-skill-item {
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.9) 0%, rgba(15, 23, 42, 0.9) 100%);
+  border-color: rgba(71, 85, 105, 0.5);
+  color: #d1d5db;
+}
+
+.resume-skill-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  transition: left 0.5s;
+}
+
+.dark .resume-skill-item::before {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+}
+
+.resume-skill-item:hover::before {
+  left: 100%;
+}
+
+.resume-skill-item:hover {
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+  color: white;
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 8px 25px rgba(99, 102, 241, 0.4);
+  border-color: transparent;
+}
+
+/* Dark Theme Variables */
+.dark {
+  --resume-bg: #0f172a;
+  --resume-text: #f1f5f9;
+  --resume-text-secondary: #94a3b8;
+  --resume-accent: #8b5cf6;
+  --resume-accent-light: #c4b5fd;
+  --resume-border: #334155;
+  --resume-section-bg: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+  --resume-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3), 0 2px 4px -1px rgba(0, 0, 0, 0.2);
+  --resume-shadow-hover: 0 20px 25px -5px rgba(0, 0, 0, 0.4), 0 10px 10px -5px rgba(0, 0, 0, 0.3);
+  --resume-glow: 0 0 0 1px rgba(139, 92, 246, 0.1), 0 0 0 3px rgba(139, 92, 246, 0.2);
+}
+
+/* Dark mode text selection */
+.dark ::selection {
+  background: rgba(139, 92, 246, 0.3);
+  color: var(--resume-text);
+}
+
+.dark ::-moz-selection {
+  background: rgba(139, 92, 246, 0.3);
+  color: var(--resume-text);
+}
+
+/* Dark mode support for contact items */
+.dark .resume-contact-item-inline {
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.9) 0%, rgba(15, 23, 42, 0.9) 100%);
+  border-color: rgba(51, 65, 85, 0.5);
+  color: #d1d5db;
+}
+
+.dark .resume-contact-item {
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.9) 0%, rgba(15, 23, 42, 0.9) 100%);
+  border-color: rgba(51, 65, 85, 0.5);
+}
+
+.dark .resume-skill-item {
+  background: linear-gradient(135deg, rgba(30, 41, 59, 0.9) 0%, rgba(15, 23, 42, 0.9) 100%);
+  border-color: rgba(51, 65, 85, 0.5);
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideInFromLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-slide-in {
+  animation: slideInFromLeft 0.5s ease-out forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.8s ease-out forwards;
+}
+
+/* Print styles for actual resume printing */
+@media print {
+  body {
+    background: white !important;
+    font-size: 12pt;
+    line-height: 1.4;
+  }
+  
+  .max-w-4xl {
+    max-width: none !important;
+    margin: 0 !important;
+  }
+  
+  .shadow-2xl {
+    box-shadow: none !important;
+  }
+  
+  .resume-section {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  
+  .resume-subsection:hover {
+    transform: none !important;
+    box-shadow: none !important;
+  }
+  
+  .resume-skill-item:hover,
+  .resume-project-item:hover {
+    transform: none !important;
+    box-shadow: none !important;
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .resume-contact-info {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+  
+  .resume-projects-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .resume-skills-grid {
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  }
+}
+
 
 html, body {
   background: var(--color-bg);
@@ -353,6 +717,17 @@ html {
 ::selection {
   background: var(--color-accent);
   color: white;
+}
+
+/* Custom Text Selection */
+::selection {
+  background: rgba(99, 102, 241, 0.3);
+  color: var(--resume-text);
+}
+
+::-moz-selection {
+  background: rgba(99, 102, 241, 0.3);
+  color: var(--resume-text);
 }
 
 /* Responsive utilities */

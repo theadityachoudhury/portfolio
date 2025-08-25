@@ -16,7 +16,7 @@ export function Field({
 }) {
   return (
     <div className="space-y-2">
-      <label className="block text-sm font-medium text-[var(--color-text)]">
+      <label className="block text-sm font-medium text-gray-900 dark:text-gray-100">
         {label}
         {required && <span className="text-red-400 ml-1">*</span>}
       </label>
@@ -37,11 +37,11 @@ export function Input({
     <input
       className={`
         w-full px-4 py-3 
-        bg-[var(--color-surface)] 
-        border border-[var(--color-border)] 
-        rounded-lg text-sm 
-        placeholder:text-[var(--color-text-dim)]
-        focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)] focus:border-[var(--color-accent)] 
+        bg-gray-50 dark:bg-gray-700 
+        border border-gray-300 dark:border-gray-600 
+        rounded-lg text-sm text-gray-900 dark:text-gray-100
+        placeholder:text-gray-500 dark:placeholder:text-gray-400
+        focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 focus:border-blue-500 dark:focus:border-blue-400 
         transition-all duration-300
         ${className}
       `}
@@ -59,11 +59,11 @@ export function Textarea({
     <textarea
       className={`
         w-full px-4 py-3 
-        bg-[var(--color-surface)] 
-        border border-[var(--color-border)] 
-        rounded-lg text-sm 
-        placeholder:text-[var(--color-text-dim)]
-        focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)] focus:border-[var(--color-accent)] 
+        bg-gray-50 dark:bg-gray-700 
+        border border-gray-300 dark:border-gray-600 
+        rounded-lg text-sm text-gray-900 dark:text-gray-100
+        placeholder:text-gray-500 dark:placeholder:text-gray-400
+        focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 focus:border-blue-500 dark:focus:border-blue-400 
         transition-all duration-300
         resize-vertical
         ${className}
@@ -83,10 +83,10 @@ export function Select({
     <select
       className={`
         w-full px-4 py-3 
-        bg-[var(--color-surface)] 
-        border border-[var(--color-border)] 
-        rounded-lg text-sm 
-        focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)] focus:border-[var(--color-accent)] 
+        bg-gray-50 dark:bg-gray-700 
+        border border-gray-300 dark:border-gray-600 
+        rounded-lg text-sm text-gray-900 dark:text-gray-100
+        focus:outline-none focus:ring-2 focus:ring-blue-500 dark:focus:ring-blue-400 focus:border-blue-500 dark:focus:border-blue-400 
         transition-all duration-300
         ${className}
       `}
@@ -110,19 +110,19 @@ export function Checkbox({
           type="checkbox"
           className={`
             w-5 h-5 
-            bg-[var(--color-surface)] 
-            border-2 border-[var(--color-border)] 
+            bg-gray-50 dark:bg-gray-700 
+            border-2 border-gray-300 dark:border-gray-600 
             rounded 
-            checked:bg-[var(--color-accent)] 
-            checked:border-[var(--color-accent)]
-            focus:outline-none focus:ring-2 focus:ring-[var(--color-accent)]/50
+            checked:bg-blue-600 dark:checked:bg-blue-500 
+            checked:border-blue-600 dark:checked:border-blue-500
+            focus:outline-none focus:ring-2 focus:ring-blue-500/50 dark:focus:ring-blue-400/50
             transition-all duration-200
             ${className}
           `}
           {...props}
         />
       </div>
-      <span className="text-sm font-medium group-hover:text-[var(--color-text)] transition-colors">
+      <span className="text-sm font-medium group-hover:text-gray-900 dark:group-hover:text-gray-100 transition-colors">
         {label}
       </span>
     </label>
@@ -156,7 +156,7 @@ export function Button({
     primary: 'btn-primary',
     secondary: 'btn-secondary', 
     danger: 'bg-red-600 hover:bg-red-500 text-white border-red-600',
-    ghost: 'text-[var(--color-text-dim)] hover:text-[var(--color-text)] hover:bg-[var(--color-surface)]'
+    ghost: 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 hover:bg-gray-50 dark:hover:bg-gray-700'
   };
 
   return (
@@ -207,13 +207,13 @@ export function TagInput({
           {tags.map(tag => (
             <span 
               key={tag} 
-              className="inline-flex items-center gap-2 px-3 py-1.5 bg-[var(--color-accent)]/10 border border-[var(--color-accent)]/30 rounded-full text-sm"
+              className="inline-flex items-center gap-2 px-3 py-1.5 bg-blue-500/10 dark:bg-blue-500/20 border border-blue-500/30 dark:border-blue-500/50 rounded-full text-sm"
             >
               {tag}
               <button
                 type="button"
                 onClick={() => onRemove(tag)}
-                className="text-[var(--color-text-dim)] hover:text-red-400 transition-colors"
+                className="text-gray-500 dark:text-gray-400 hover:text-red-400 transition-colors"
               >
                 <X size={14} />
               </button>
@@ -286,7 +286,7 @@ export function ArrayInput({
       )}
       
       {items.length === 0 && (
-        <p className="text-sm text-[var(--color-text-dim)] text-center py-8 border-2 border-dashed border-[var(--color-border)] rounded-lg">
+        <p className="text-sm text-gray-600 dark:text-gray-400 text-center py-8 border-2 border-dashed border-gray-300 dark:border-gray-600 rounded-lg">
           No items yet. Add one below.
         </p>
       )}

@@ -58,7 +58,7 @@ export default async function AdminHome() {
         <h1 className="text-3xl lg:text-4xl font-bold gradient-text-primary">
           Dashboard Overview
         </h1>
-        <p className="text-[var(--color-text-dim)] text-lg">
+        <p className="text-gray-600 dark:text-gray-400 text-lg">
           Welcome back! Here's what's happening with your portfolio.
         </p>
       </div>
@@ -86,7 +86,7 @@ export default async function AdminHome() {
         {/* Quick Actions */}
         <div className="lg:col-span-2 card p-8">
           <h3 className="text-xl font-semibold mb-6 flex items-center gap-2">
-            <TrendingUp className="w-5 h-5 text-[var(--color-accent)]" />
+            <TrendingUp className="w-5 h-5 text-blue-600 dark:text-blue-400" />
             Quick Actions
           </h3>
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -96,9 +96,9 @@ export default async function AdminHome() {
                 <a
                   key={action.label}
                   href={action.href}
-                  className="flex items-center gap-3 p-4 rounded-lg bg-[var(--color-bg-alt)]/50 hover:bg-[var(--color-accent)]/10 border border-[var(--color-border)]/50 hover:border-[var(--color-accent)]/30 transition-all duration-300 group"
+                  className="flex items-center gap-3 p-4 rounded-lg bg-gray-50 dark:bg-gray-700 hover:bg-blue-50 dark:hover:bg-blue-900/30 border border-gray-200 dark:border-gray-600 hover:border-blue-300 dark:hover:border-blue-500 transition-all duration-300 group"
                 >
-                  <Icon className="w-5 h-5 text-[var(--color-text-dim)] group-hover:text-[var(--color-accent)] transition-colors" />
+                  <Icon className="w-5 h-5 text-gray-500 dark:text-gray-400 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors" />
                   <span className="font-medium text-sm">{action.label}</span>
                 </a>
               );
@@ -109,20 +109,20 @@ export default async function AdminHome() {
         {/* System Info */}
         <div className="card p-8">
           <h3 className="text-xl font-semibold mb-6 flex items-center gap-2">
-            <Calendar className="w-5 h-5 text-[var(--color-accent)]" />
+            <Calendar className="w-5 h-5 text-blue-600 dark:text-blue-400" />
             System Info
           </h3>
           <div className="space-y-4">
             <div className="flex justify-between items-center">
-              <span className="text-sm text-[var(--color-text-dim)]">Total Skills</span>
+              <span className="text-sm text-gray-600 dark:text-gray-400">Total Skills</span>
               <span className="font-semibold">{totalSkills}</span>
             </div>
             <div className="flex justify-between items-center">
-              <span className="text-sm text-[var(--color-text-dim)]">Published Projects</span>
+              <span className="text-sm text-gray-600 dark:text-gray-400">Published Projects</span>
               <span className="font-semibold">{publishedProjects}/{projectCount}</span>
             </div>
             <div className="flex justify-between items-center">
-              <span className="text-sm text-[var(--color-text-dim)]">Last Updated</span>
+              <span className="text-sm text-gray-600 dark:text-gray-400">Last Updated</span>
               <span className="font-semibold text-xs">Today</span>
             </div>
           </div>
@@ -131,7 +131,7 @@ export default async function AdminHome() {
 
       {/* Footer note */}
       <div className="text-center py-8">
-        <p className="text-sm text-[var(--color-text-dim)]">
+        <p className="text-sm text-gray-600 dark:text-gray-400">
           💡 Need help? Check out the documentation or contact support.
         </p>
       </div>
@@ -176,11 +176,11 @@ function StatCard({
 
       {/* Content */}
       <div className="space-y-2">
-        <p className="text-[var(--color-text-dim)] text-sm font-medium">{label}</p>
+        <p className="text-gray-600 dark:text-gray-400 text-sm font-medium">{label}</p>
         <div className="flex items-baseline gap-2">
           <p className="text-3xl font-bold">{value}</p>
           {published !== undefined && (
-            <p className="text-sm text-[var(--color-text-dim)]">
+            <p className="text-sm text-gray-600 dark:text-gray-400">
               ({published} published)
             </p>
           )}

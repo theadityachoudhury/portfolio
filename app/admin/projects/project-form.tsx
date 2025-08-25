@@ -106,7 +106,7 @@ export default function ProjectForm({ project }: { project?: ProjectDoc }) {
           <h1 className="text-3xl font-bold gradient-text-primary">
             {form.id ? 'Edit Project' : 'Create New Project'}
           </h1>
-          <p className="text-[var(--color-text-dim)]">
+          <p className="text-gray-600 dark:text-gray-400">
             {form.id ? 'Update your project details' : 'Add a new project to your portfolio'}
           </p>
         </div>
@@ -132,7 +132,7 @@ export default function ProjectForm({ project }: { project?: ProjectDoc }) {
           {/* Basic Information */}
           <div className="space-y-6">
             <h2 className="text-xl font-semibold flex items-center gap-2">
-              <Code className="w-5 h-5 text-[var(--color-accent)]" />
+              <Code className="w-5 h-5 text-blue-600 dark:text-blue-400" />
               Basic Information
             </h2>
             
@@ -179,7 +179,7 @@ export default function ProjectForm({ project }: { project?: ProjectDoc }) {
           {/* URLs */}
           <div className="space-y-6">
             <h2 className="text-xl font-semibold flex items-center gap-2">
-              <ExternalLink className="w-5 h-5 text-[var(--color-accent)]" />
+              <ExternalLink className="w-5 h-5 text-blue-600 dark:text-blue-400" />
               Links & Resources
             </h2>
             
@@ -226,7 +226,7 @@ export default function ProjectForm({ project }: { project?: ProjectDoc }) {
           {/* Descriptions */}
           <div className="space-y-6">
             <h2 className="text-xl font-semibold flex items-center gap-2">
-              <Eye className="w-5 h-5 text-[var(--color-accent)]" />
+              <Eye className="w-5 h-5 text-blue-600 dark:text-blue-400" />
               Content
             </h2>
             
@@ -273,7 +273,7 @@ export default function ProjectForm({ project }: { project?: ProjectDoc }) {
               itemRender={(feature, index) => (
                 <div key={index}>
                   <h4 className="font-medium text-sm mb-2">{feature.title}</h4>
-                  <ul className="list-disc ml-4 space-y-1 text-xs text-[var(--color-text-dim)]">
+                  <ul className="list-disc ml-4 space-y-1 text-xs text-gray-600 dark:text-gray-400">
                     {feature.details.map((detail: string, i: number) => (
                       <li key={i}>{detail}</li>
                     ))}
@@ -283,7 +283,7 @@ export default function ProjectForm({ project }: { project?: ProjectDoc }) {
             />
             
             {/* Add Feature Form */}
-            <div className="grid gap-4 md:grid-cols-2 p-4 bg-[var(--color-bg-alt)]/30 rounded-lg border border-[var(--color-border)]/30">
+            <div className="grid gap-4 md:grid-cols-2 p-4 bg-gray-50 dark:bg-gray-700/50 rounded-lg border border-gray-200 dark:border-gray-600/50">
               <Field label="Feature Title">
                 <Input
                   value={featureTitle}
@@ -339,7 +339,7 @@ export default function ProjectForm({ project }: { project?: ProjectDoc }) {
           </div>
 
           {/* Submit */}
-          <div className="flex gap-4 pt-6 border-t border-[var(--color-border)]/30">
+          <div className="flex gap-4 pt-6 border-t border-gray-200 dark:border-gray-700/50">
             <Button
               type="submit"
               disabled={saving}

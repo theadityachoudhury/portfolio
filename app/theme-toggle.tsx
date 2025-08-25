@@ -1,38 +1,36 @@
-"use client";
-import { useEffect, useState } from 'react';
-import { Moon, Sun, Monitor } from 'lucide-react';
+'use client';
 
-type Mode = 'light' | 'dark' | 'system';
+import { Sun, Moon, Monitor } from 'lucide-react';
+import { useTheme } from '@/components/ThemeProvider';
 
 export default function ThemeToggle() {
-  const [mode, setMode] = useState<Mode>('system');
+  const { theme, setTheme } = useTheme();
 
-  useEffect(() => {
-    const stored = localStorage.getItem('theme-mode') as Mode | null;
-    if (stored) applyMode(stored);
-    else applyMode('system');
-  }, []);
-
-  function applyMode(m: Mode) {
-    setMode(m);
-    if (m === 'system') {
-      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-      document.documentElement.dataset.theme = prefersDark ? 'dark' : 'light';
-    } else {
-      document.documentElement.dataset.theme = m;
-    }
-    localStorage.setItem('theme-mode', m);
-  }
+  const themes = [
+    { key: 'light', icon: Sun, label: 'Light' },
+    { key: 'dark', icon: Moon, label: 'Dark' },
+    { key: 'system', icon: Monitor, label: 'System' },
+  ];
 
   return (
-    <div className="flex items-center gap-2">
-      <button aria-label="Light mode" onClick={() => applyMode('light')} className={btnCls(mode === 'light')}>{<Sun size={16} />}</button>
-      <button aria-label="Dark mode" onClick={() => applyMode('dark')} className={btnCls(mode === 'dark')}>{<Moon size={16} />}</button>
-      <button aria-label="System mode" onClick={() => applyMode('system')} className={btnCls(mode === 'system')}>{<Monitor size={16} />}</button>
+    <div className="fixed top-4 right-4 z-50">
+      <div className="flex items-center bg-white/90 dark:bg-gray-800/90 backdrop-blur-sm border border-gray-200 dark:border-gray-700 rounded-xl p-1 shadow-lg">
+        {themes.map(({ key, icon: Icon, label }) => (
+          <button
+            key={key}
+            onClick={() => setTheme(key as any)}
+            className={`p-2.5 rounded-lg transition-all duration-200 ${
+              theme === key
+                ? 'bg-indigo-500 text-white shadow-sm scale-105'
+                : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-100 hover:bg-gray-100 dark:hover:bg-gray-700'
+            }`}
+            title={label}
+            aria-label={`Switch to ${label.toLowerCase()} theme`}
+          >
+            <Icon size={16} />
+          </button>
+        ))}
+      </div>
     </div>
   );
-}
-
-function btnCls(active: boolean) {
-  return `p-2 rounded border ${active ? 'bg-indigo-600 border-indigo-500' : 'border-neutral-700 hover:bg-neutral-800'}`;
 }

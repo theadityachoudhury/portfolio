@@ -1,56 +1,62 @@
-import Navbar from "@/components/Navbar";
 import AboutMe from "@/components/AboutMe";
-import Projects from "@/components/Projects";
-import TechStack from "@/components/TechStack";
 import ExperienceSection from "@/components/ExperienceSection";
+import TechStack from "@/components/TechStack";
+import Projects from "@/components/Projects";
 import EducationSection from "@/components/EducationSection";
 import CertificationsSection from "@/components/CertificationsSection";
 import SocialLinks from "@/components/SocialLinks";
 
 export default async function Home() {
   return (
-    <div className="relative">
-      {/* Background decorations */}
-      <div className="fixed inset-0 -z-10">
-        <div className="absolute top-0 left-1/4 w-96 h-96 bg-gradient-to-r from-blue-600/20 to-purple-600/20 rounded-full blur-3xl animate-pulse"></div>
-        <div className="absolute bottom-1/4 right-1/4 w-80 h-80 bg-gradient-to-r from-green-600/15 to-blue-600/15 rounded-full blur-3xl animate-pulse delay-1000"></div>
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-72 h-72 bg-gradient-to-r from-purple-600/10 to-pink-600/10 rounded-full blur-3xl animate-pulse delay-2000"></div>
-      </div>
-      
-      {/* Main content */}
-      <div className="relative z-10">
-        <Navbar />
-        
-        {/* Hero section with better spacing */}
-        <main className="space-y-2">
-          <section className="min-h-[50vh] flex items-center">
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-indigo-50 dark:from-slate-900 dark:via-slate-800 dark:to-indigo-900">
+      {/* Modern full width resume layout */}
+      <div className="w-full bg-white/80 dark:bg-slate-900/80 backdrop-blur-sm shadow-2xl min-h-screen border-t-4 border-indigo-500 dark:border-purple-500">
+        {/* Resume content */}
+        <div className="px-6 py-12 md:px-12 md:py-16 lg:px-20 xl:px-24">
+          {/* Header Section - Full Width */}
+          <section className="resume-section">
             <AboutMe />
           </section>
           
-          <section className="fade-in-up">
-            <TechStack />
-          </section>
-          
-          <section className="fade-in-up">
-            <Projects />
-          </section>
-          
-          <section className="fade-in-up">
-            <ExperienceSection />
-          </section>
-          
-          <section className="fade-in-up">
-            <EducationSection />
-          </section>
-          
-          <section className="fade-in-up">
-            <CertificationsSection />
-          </section>
-          
-          <section className="fade-in-up">
+          {/* Two Column Layout for Better Space Usage */}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
+            {/* Left Column */}
+            <div className="space-y-8">
+              {/* Professional Experience */}
+              <section className="resume-section">
+                <ExperienceSection />
+              </section>
+              
+              {/* Projects */}
+              <section className="resume-section">
+                <Projects />
+              </section>
+            </div>
+            
+            {/* Right Column */}
+            <div className="space-y-8">
+              {/* Technical Skills */}
+              <section className="resume-section">
+                <TechStack />
+              </section>
+              
+              {/* Education */}
+              <section className="resume-section">
+                <EducationSection />
+              </section>
+              
+              {/* Certifications */}
+              <section className="resume-section">
+                <CertificationsSection />
+              </section>
+            </div>
+          </div>
+
+          {/* Contact Information - Full Width */}
+          <section className="resume-section">
             <SocialLinks />
           </section>
-        </main>
+        </div>
       </div>
     </div>
   );

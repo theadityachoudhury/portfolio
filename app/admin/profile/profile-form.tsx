@@ -106,7 +106,7 @@ export default function ProfileForm({ profile }: { profile?: ProfileDoc }) {
       {/* Header */}
       <div className="space-y-2">
         <h1 className="text-3xl font-bold gradient-text-primary">Profile Settings</h1>
-        <p className="text-[var(--color-text-dim)]">
+        <p className="text-gray-600 dark:text-gray-400">
           Update your personal information and social links
         </p>
       </div>
@@ -123,7 +123,7 @@ export default function ProfileForm({ profile }: { profile?: ProfileDoc }) {
           {/* Basic Information */}
           <div className="space-y-6">
             <h2 className="text-xl font-semibold flex items-center gap-2">
-              <User className="w-5 h-5 text-[var(--color-accent)]" />
+              <User className="w-5 h-5 text-blue-600 dark:text-blue-400" />
               Basic Information
             </h2>
             
@@ -166,7 +166,7 @@ export default function ProfileForm({ profile }: { profile?: ProfileDoc }) {
           {/* Contact & Links */}
           <div className="space-y-6">
             <h2 className="text-xl font-semibold flex items-center gap-2">
-              <Mail className="w-5 h-5 text-[var(--color-accent)]" />
+              <Mail className="w-5 h-5 text-blue-600 dark:text-blue-400" />
               Contact & Resources
             </h2>
             
@@ -205,7 +205,7 @@ export default function ProfileForm({ profile }: { profile?: ProfileDoc }) {
           {/* About Content */}
           <div className="space-y-6">
             <h2 className="text-xl font-semibold flex items-center gap-2">
-              <FileText className="w-5 h-5 text-[var(--color-accent)]" />
+              <FileText className="w-5 h-5 text-blue-600 dark:text-blue-400" />
               About Content
             </h2>
             
@@ -231,7 +231,7 @@ export default function ProfileForm({ profile }: { profile?: ProfileDoc }) {
           {/* Social Links */}
           <div className="space-y-6">
             <h2 className="text-xl font-semibold flex items-center gap-2">
-              <Link className="w-5 h-5 text-[var(--color-accent)]" />
+              <Link className="w-5 h-5 text-blue-600 dark:text-blue-400" />
               Social Links
             </h2>
             
@@ -243,9 +243,9 @@ export default function ProfileForm({ profile }: { profile?: ProfileDoc }) {
                 <div key={index} className="flex items-center justify-between">
                   <div className="space-y-1">
                     <p className="font-medium text-sm">{social.platform}</p>
-                    <p className="text-xs text-[var(--color-text-dim)] break-all">{social.url}</p>
+                    <p className="text-xs text-gray-600 dark:text-gray-400 break-all">{social.url}</p>
                     {social.handle && (
-                      <p className="text-xs text-[var(--color-text-dim)]">@{social.handle}</p>
+                      <p className="text-xs text-gray-600 dark:text-gray-400">@{social.handle}</p>
                     )}
                   </div>
                 </div>
@@ -253,7 +253,7 @@ export default function ProfileForm({ profile }: { profile?: ProfileDoc }) {
             />
             
             {/* Add Social Form */}
-            <div className="grid gap-4 md:grid-cols-3 p-4 bg-[var(--color-bg-alt)]/30 rounded-lg border border-[var(--color-border)]/30">
+            <div className="grid gap-4 md:grid-cols-3 p-4 bg-gray-50 dark:bg-gray-700/50 rounded-lg border border-gray-200 dark:border-gray-600/50">
               <Field label="Platform">
                 <Input
                   value={socialPlatform}
@@ -290,7 +290,7 @@ export default function ProfileForm({ profile }: { profile?: ProfileDoc }) {
           </div>
 
           {/* Submit */}
-          <div className="flex gap-4 pt-6 border-t border-[var(--color-border)]/30">
+          <div className="flex gap-4 pt-6 border-t border-gray-200 dark:border-gray-700/50">
             <Button
               type="submit"
               disabled={saving}
