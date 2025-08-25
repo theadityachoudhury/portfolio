@@ -13,16 +13,136 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+// ------------------------------------
+// Embedded / Composite Types
+// ------------------------------------
+
+type Feature {
+  title   String
+  details String[]
+}
+
+type Skill {
+  name  String
+  icon  String
+  level Int?
+}
+
+type SocialLink {
+  platform String
+  url      String
+  handle   String?
+}
+
+// ------------------------------------
+// Main Models
+// ------------------------------------
+
 model Project {
-  id String @id @default(auto()) @map("_id") @db.objectId
+  id               String     @id @default(auto()) @map("_id") @db.ObjectId
+  createdAt        DateTime   @default(now())
+  updatedAt        DateTime   @updatedAt
+  name             String
+  slug             String     @unique
+  type             String
+  techStack        String[]
+  year             Int
+  shortDescription String
+  longDescription  String?
+  githubUrl        String?
+  liveUrl          String?
+  heroImage        String?
+  gallery          String[]
+  features         Feature[]
+  tags             String[]
+  order            Int        @default(0)
+  published        Boolean    @default(true)
+}
+
+model TechCategory {
+  id        String  @id @default(auto()) @map("_id") @db.ObjectId
+  name      String
+  order     Int     @default(0)
+  skills    Skill[]
   createdAt DateTime @default(now())
-  updatedAt DateTime @default(now())
-  projectName string
-  projectType string
-  techStack string
-  year number
-  description string
-  githubLink string
-  hostedLink string
-  longDescription string
+  updatedAt DateTime @updatedAt
+}
+
+model Profile {
+  id             String      @id @default(auto()) @map("_id") @db.ObjectId
+  name           String
+  headline       String?
+  roles          String[]
+  aboutBullets   String[]
+  currentCompany String?
+  location       String?
+  avatar         String?
+  resumeUrl      String?
+  contactEmail   String?
+  socials        SocialLink[]
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model Education {
+  id          String    @id @default(auto()) @map("_id") @db.ObjectId
+  institution String
+  degree      String?
+  field       String?
+  startDate   DateTime?
+  endDate     DateTime?
+  current     Boolean   @default(false)
+  description String?
+  highlights  String[]
+  order       Int       @default(0)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model Experience {
+  id             String    @id @default(auto()) @map("_id") @db.ObjectId
+  company        String
+  role           String
+  employmentType String?
+  location       String?
+  startDate      DateTime?
+  endDate        DateTime?
+  current        Boolean   @default(false)
+  description    String?
+  highlights     String[]
+  tech           String[]
+  order          Int       @default(0)
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+}
+
+model Certification {
+  id            String    @id @default(auto()) @map("_id") @db.ObjectId
+  name          String
+  issuer        String?
+  issueDate     DateTime?
+  expiryDate    DateTime?
+  credentialId  String?
+  credentialUrl String?
+  description   String?
+  order         Int       @default(0)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+}
+
+model AdminUser {
+  id           String   @id @default(auto()) @map("_id") @db.ObjectId
+  email        String   @unique
+  passwordHash String
+  role         String?  @default("admin")
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Setting {
+  id              String   @id @default(auto()) @map("_id") @db.ObjectId
+  themeDefault    String   @default("system") // light | dark | system
+  showUnpublished Boolean  @default(false)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
 }

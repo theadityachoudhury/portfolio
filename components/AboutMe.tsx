@@ -1,54 +1,128 @@
-"use client";
-import { Camera, SquareArrowRight } from "lucide-react";
-import SectionName from "./SectionName";
-import { useState } from "react";
-import Link from "next/link";
+import prisma from "@/lib/prisma";
+import { Mail, MapPin, Calendar } from "lucide-react";
+import AboutMeDynamic from "./AboutMeDynamic";
 
-export default function AboutMe() {
-    const [currentCompany, setCurrentCompany] = useState("Celebal Technologies");
-    const [webDeveloper, setWebDeveloper] = useState("Web Developer");
-
-    function handleCurrentCompany() {
-        if (currentCompany === "Celebal Technologies") setCurrentCompany("सेलेबल टेक्नोलॉजीज");
-        else if (currentCompany === "सेलेबल टेक्नोलॉजीज") setCurrentCompany("ସେଲିବଲ୍ ଟେକ୍ନୋଲୋଜି");
-        else if (currentCompany === "ସେଲିବଲ୍ ଟେକ୍ନୋଲୋଜି") setCurrentCompany("సెలెబల్ టెక్నాలజీస్");
-        else setCurrentCompany("Celebal Technologies");
-    }
-
-    function handleWebDeveloper() {
-        if (webDeveloper === "Web Developer") setWebDeveloper("Software Developer");
-        else if (webDeveloper === "Software Developer") setWebDeveloper("Web Developer");
-    }
+export default async function AboutMe() {
+    const profile = await prisma.profile.findFirst();
+    
     return (
-        <div className="container px-5 lg:px-48 mb-10 lg:mx-auto">
-            <SectionName name="About Me" side="left" />
-            <div className="flex flex-col space-y-3 px-5">
-                <p className="font-light text-3xl">Heyy, I am Aditya!!</p>
-                <div className="font-light">
-                    <p className="text-gray-400 text-2xl">about:</p>
-                    <div className="px-3 text-xl">
-                        <p className="flex gap-2"><SquareArrowRight className="" />CS Undergrad at KIIT University</p>
-                        <p className="flex gap-2 underline cursor-pointer" onClick={handleWebDeveloper}><SquareArrowRight className="" />{webDeveloper}</p>
-                        <p className="flex gap-2"><SquareArrowRight className="" />Photographer</p>
+        <section className="relative max-w-7xl mx-auto px-6 lg:px-8 py-12">
+            <div className="grid lg:grid-cols-12 gap-8 items-center">
+                {/* Main content */}
+                <div className="lg:col-span-8 space-y-6">
+                    {/* Hero greeting */}
+                    <div className="space-y-3">
+                        <h1 className="text-4xl lg:text-6xl font-bold leading-tight">
+                            <span className="block text-[var(--color-text-dim)] text-2xl lg:text-3xl font-normal mb-2">
+                                Hello, I'm
+                            </span>
+                            <span className="gradient-text-primary">{profile?.name || 'Aditya Choudhury'}</span>
+                        </h1>
+                        <AboutMeDynamic initialRoles={profile?.roles || ['Full Stack Developer', 'UI/UX Enthusiast', 'Tech Explorer']} />
                     </div>
-                </div>
-                <div className="font-light">
-                    <p className="text-gray-400 text-2xl">currently:</p>
-                    <div className="px-3 text-xl">
-                        <div className="flex space-x-1">
-                            <p className="flex gap-2"><SquareArrowRight className="" />Working at </p>
-                            <p className="underline cursor-pointer" onClick={handleCurrentCompany}>{currentCompany}</p>
+
+                    {/* About section */}
+                    <div className="space-y-4">
+                        <div className="prose prose-invert max-w-none">
+                            <h3 className="text-xl font-semibold text-[var(--color-text)] mb-4 flex items-center gap-2">
+                                <div className="w-1 h-6 bg-gradient-to-b from-blue-500 to-purple-500 rounded-full"></div>
+                                About me
+                            </h3>
+                            <div className="space-y-3">
+                                {profile?.aboutBullets.map((bullet, i) => (
+                                    <div key={i} className="flex items-start gap-3 p-3 rounded-lg hover:bg-[var(--color-surface)]/50 transition-colors duration-300">
+                                        <div className="w-2 h-2 rounded-full bg-gradient-to-r from-blue-500 to-purple-500 mt-3 flex-shrink-0"></div>
+                                        <p className="text-[var(--color-text-dim)] leading-relaxed">{bullet}</p>
+                                    </div>
+                                )) || (
+                                    <p className="text-[var(--color-text-dim)] leading-relaxed">
+                                        Passionate developer with expertise in modern web technologies and a love for creating beautiful, functional applications.
+                                    </p>
+                                )}
+                            </div>
                         </div>
+                    </div>
 
-                        <p className="flex gap-2"><SquareArrowRight className="" />improving my photography📷 skills</p>
-                        <p className="flex gap-2"><SquareArrowRight className="" />Software Developer</p>
+                    {/* Currently section */}
+                    <div className="space-y-3">
+                        <h3 className="text-xl font-semibold text-[var(--color-text)] flex items-center gap-2">
+                            <div className="w-1 h-6 bg-gradient-to-b from-green-500 to-blue-500 rounded-full"></div>
+                            Currently
+                        </h3>
+                        <div className="flex items-start gap-3 p-4 rounded-lg bg-[var(--color-surface)]/30 border border-[var(--color-border)]/50">
+                            <div className="w-2 h-2 rounded-full bg-green-500 mt-3 animate-pulse flex-shrink-0"></div>
+                            <p className="text-[var(--color-text-dim)]">
+                                Working at <span className="text-[var(--color-text)] font-medium">{profile?.currentCompany || 'seeking new opportunities'}</span>
+                            </p>
+                        </div>
+                    </div>
+
+                    {/* Contact CTA */}
+                    <div className="flex flex-col sm:flex-row gap-4 pt-4">
+                        <a
+                            href={`mailto:${profile?.contactEmail || 'aditya@example.com'}`}
+                            className="btn-primary group"
+                        >
+                            <Mail size={18} className="group-hover:rotate-12 transition-transform duration-300" />
+                            <span>Let's work together</span>
+                        </a>
+                        <a
+                            href="/resume/Aditya_Narayana_Choudhury.pdf"
+                            target="_blank"
+                            className="btn-secondary"
+                        >
+                            <span>View Resume</span>
+                        </a>
                     </div>
                 </div>
 
-                <div className="text-lg">
-                    <p>For internship/paid work, hit me at <Link className="text-blue-600" href="mailto:aditya@adityachoudhury.com" target="_blank">email</Link>/<Link className="text-blue-600" href="https://instagram.com/the_aditya27" target="_blank">instagram</Link></p>
+                {/* Sidebar with quick info */}
+                <div className="lg:col-span-4 space-y-4">
+                    <div className="card p-6 space-y-4">
+                        <h3 className="text-lg font-semibold gradient-text-primary">Quick Info</h3>
+                        
+                        <div className="space-y-3">
+                            <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-500 to-purple-500 flex items-center justify-center">
+                                    <MapPin size={16} className="text-white" />
+                                </div>
+                                <div>
+                                    <p className="text-sm text-[var(--color-text-dim)]">Location</p>
+                                    <p className="font-medium">India</p>
+                                </div>
+                            </div>
+                            
+                            <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-green-500 to-blue-500 flex items-center justify-center">
+                                    <Calendar size={16} className="text-white" />
+                                </div>
+                                <div>
+                                    <p className="text-sm text-[var(--color-text-dim)]">Available for</p>
+                                    <p className="font-medium">Freelance & Full-time</p>
+                                </div>
+                            </div>
+                            
+                            <div className="flex items-center gap-3">
+                                <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center">
+                                    <Mail size={16} className="text-white" />
+                                </div>
+                                <div>
+                                    <p className="text-sm text-[var(--color-text-dim)]">Contact</p>
+                                    <p className="font-medium truncate">{profile?.contactEmail || 'aditya@example.com'}</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    {/* Fun fact or additional info */}
+                    <div className="card-glass p-6">
+                        <h4 className="font-medium mb-3">💡 Fun Fact</h4>
+                        <p className="text-sm text-[var(--color-text-dim)] leading-relaxed">
+                            I believe the best code is not just functional, but also beautiful and maintainable. Always learning, always building.
+                        </p>
+                    </div>
                 </div>
             </div>
-        </div>
-    )
+        </section>
+    );
 }
