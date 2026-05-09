@@ -18,7 +18,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${exo2.className} bg-black text-white `}>{children}</body>
+      <body className={`${exo2.className} text-white`} style={{ backgroundColor: '#090009' }}>{children}</body>
     </html>
   );
 }

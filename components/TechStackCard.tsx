@@ -1,29 +1,68 @@
+"use client";
+import { motion } from "framer-motion";
 import Image from "next/image";
 
-export default function TechStackCard(
-    { categoryName, categoryData }: {
-        categoryName: string,
-        categoryData: {
-            name: string,
-            icon: string
-        }[]
-    }
-) {
+const itemVariants = {
+    hidden: { opacity: 0, scale: 0.7, y: 20 },
+    visible: (i: number) => ({
+        opacity: 1,
+        scale: 1,
+        y: 0,
+        transition: {
+            type: "spring" as const,
+            stiffness: 160,
+            damping: 18,
+            delay: i * 0.06,
+        },
+    }),
+};
+
+export default function TechStackCard({
+    categoryName,
+    categoryData,
+    startIndex = 0,
+}: {
+    categoryName: string;
+    categoryData: { name: string; icon: string }[];
+    startIndex?: number;
+}) {
     return (
-        <div className="space-y-3 mt-10">
-            <p className="text-2xl">
-                {categoryName} {/* Category */}
+        <div className="mb-10">
+            <p className="text-lg font-semibold text-gray-400 uppercase tracking-widest mb-4">
+                {categoryName}
             </p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-3 gap-4">
+            <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">
                 {categoryData.map((data, index) => (
-                    <div key={index} className="flex gap-2 bg-gray-900 p-2 rounded-lg items-center hover:bg-gray-800 fade-in duration-300">
-                        <div className="flex-shrink-0 bg-gray-700 p-1 rounded-md">
-                            <Image src={data.icon} alt={data.name} width={50} height={50} /> {/* Icon */}
-                        </div>
-                        <div className="flex-grow">
-                            <p className="text-xl sm:text-2xl p-2">{data.name}</p> {/* Name */}
-                        </div>
-                    </div>
+                    <motion.div
+                        key={index}
+                        custom={startIndex + index}
+                        variants={itemVariants}
+                        initial="hidden"
+                        whileInView="visible"
+                        viewport={{ once: true, margin: "-40px" }}
+                        whileHover={{
+                            scale: 1.07,
+                            borderColor: "rgba(168,85,247,0.6)",
+                            boxShadow: "0 0 20px rgba(168,85,247,0.3)",
+                            transition: { duration: 0.2 },
+                        }}
+                        whileTap={{ scale: 0.95 }}
+                        className="flex items-center gap-3 glass-card rounded-xl p-3 border border-purple-500/15 cursor-default"
+                    >
+                        <motion.div
+                            className="flex-shrink-0 bg-purple-900/30 p-2 rounded-lg border border-purple-500/20"
+                            whileHover={{ rotate: [0, -5, 5, 0], transition: { duration: 0.4 } }}
+                        >
+                            <Image
+                                src={data.icon}
+                                alt={data.name}
+                                width={36}
+                                height={36}
+                                className="w-9 h-9 object-contain"
+                            />
+                        </motion.div>
+                        <span className="text-sm font-medium text-gray-200">{data.name}</span>
+                    </motion.div>
                 ))}
             </div>
         </div>

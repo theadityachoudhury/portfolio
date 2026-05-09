@@ -2,22 +2,155 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ========================
+   CSS Custom Properties
+   ======================== */
+:root {
+  --bg-primary: #090009;
+  --bg-secondary: #0f0015;
+  --accent-violet: #a855f7;
+  --accent-fuchsia: #ec4899;
+  --accent-purple: #7c3aed;
+  --card-bg: rgba(168, 85, 247, 0.06);
+  --card-border: rgba(168, 85, 247, 0.2);
+  --text-primary: #ffffff;
+  --text-secondary: #d1d5db;
+  --glow-violet: 0 0 30px rgba(168, 85, 247, 0.4);
+  --glow-fuchsia: 0 0 30px rgba(236, 72, 153, 0.4);
+}
 
+/* ========================
+   Smooth Scroll + Base
+   ======================== */
+html {
+  scroll-behavior: smooth;
+}
 
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+/* ========================
+   Custom Scrollbar
+   ======================== */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, var(--accent-violet), var(--accent-fuchsia));
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent-violet);
+}
+
+/* ========================
+   Masonry Grid (Photos)
+   ======================== */
 .my-masonry-grid {
-    display: flex;
-    margin-left: -5px; /* Adjust the gutter size offset */
-    width: auto;
+  display: flex;
+  margin-left: -8px;
+  width: auto;
 }
-
 .my-masonry-grid_column {
-    padding-left: 5px; /* Adjust the gutter size */
-    background-clip: padding-box;
+  padding-left: 8px;
+  background-clip: padding-box;
 }
-
 .my-masonry-grid_column > div {
-    margin-bottom: 5px; /* Adjust the space between items */
-    border-radius: 10px; /* Add rounded corners */
+  margin-bottom: 8px;
+  border-radius: 12px;
+  overflow: hidden;
 }
 
-  
+/* ========================
+   Gradient Text Utility
+   ======================== */
+.gradient-text {
+  background: linear-gradient(135deg, #a855f7, #ec4899);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ========================
+   Glass Card Utility
+   ======================== */
+.glass-card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.glass-card-hover {
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.glass-card-hover:hover {
+  border-color: rgba(168, 85, 247, 0.5);
+  box-shadow: var(--glow-violet);
+}
+
+/* ========================
+   Grid Background Pattern
+   ======================== */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(168, 85, 247, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(168, 85, 247, 0.04) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+
+/* ========================
+   Floating Orb Animations
+   ======================== */
+@keyframes float-orb-1 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%       { transform: translate(40px, -60px) scale(1.1); }
+  66%       { transform: translate(-30px, 30px) scale(0.9); }
+}
+
+@keyframes float-orb-2 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%       { transform: translate(-50px, 40px) scale(1.05); }
+  66%       { transform: translate(60px, -20px) scale(0.95); }
+}
+
+@keyframes float-orb-3 {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50%       { transform: translate(30px, 50px) scale(1.08); }
+}
+
+.orb-1 { animation: float-orb-1 10s ease-in-out infinite; }
+.orb-2 { animation: float-orb-2 14s ease-in-out infinite; }
+.orb-3 { animation: float-orb-3 8s ease-in-out infinite; }
+
+/* ========================
+   Glow Pulse Animation
+   ======================== */
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(168, 85, 247, 0.3); }
+  50%       { box-shadow: 0 0 40px rgba(168, 85, 247, 0.6), 0 0 80px rgba(236, 72, 153, 0.3); }
+}
+
+.glow-pulse {
+  animation: glow-pulse 3s ease-in-out infinite;
+}
+
+/* ========================
+   Shimmer Effect
+   ======================== */
+@keyframes shimmer {
+  0%   { background-position: -1000px 0; }
+  100% { background-position: 1000px 0; }
+}
+
+/* ========================
+   Perspective Container
+   ======================== */
+.perspective-container {
+  perspective: 1000px;
+}
